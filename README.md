@@ -110,9 +110,11 @@ python -m venv .venv
 
 当前结果：**228 项全部通过**。覆盖认证与权限、课程与进度、班级作业签到、能力与证据、岗位匹配、AI 面试与邀请、实验任务与工程检测、上传与文件类型、评分边界等。
 
-## GitHub 上传
+## GitHub 仓库
 
-仓库尚未上传（账号已注册，操作步骤）：
+已上传：<https://github.com/ZYZSY-SYS/kunpeng-platform>
+
+后续提交步骤：
 
 ```powershell
 cd "E:\通用文件夹\学习文件\2026.9-2027.2\实践课\project2-v2"
@@ -128,7 +130,7 @@ git push -u origin main
 
 - 不要提交 `.venv/`、`db/kunpeng.db` 中的真实用户数据、`uploads/` 里的个人材料；提交前检查 `.gitignore`
 - README 即仓库首页说明；报告、PPT、截图可放 `docs/`
-- 上传后把仓库地址填回本文件与课程实践报告的【待填】处
+- 仓库地址：<https://github.com/ZYZSY-SYS/kunpeng-platform>
 
 ## 文档与材料索引
 

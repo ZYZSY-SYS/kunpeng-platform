@@ -61,3 +61,7 @@ def ht(client):
 @pytest.fixture(scope="session")
 def ha(client):
     return _login(client, "admin", "Admin@2026")
+
+@pytest.fixture(scope="session")
+def hr_token(client):
+    return _login(client, "hr01", "Hr@2026")

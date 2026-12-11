@@ -35,7 +35,8 @@ def public(user: User, db: Session) -> dict:
             "grade": user.grade, "points": user.points,
             "level": user.level or "", "primary_discipline": user.primary_discipline,
             "secondary": (user.secondary or "").split(",") if user.secondary else [],
-            "goal": user.goal or "", "weekly_hours": user.weekly_hours or 6,
+            "goal": user.goal or "", "onboard_done": user.onboard_done or 0,
+    "weekly_hours": user.weekly_hours or 6,
             "streak": user.streak or 0,
             "competencies": len([s for s in scores.values() if s >= 40]),
             "avg_score": round(sum(scores.values()) / total) if scores else 0}

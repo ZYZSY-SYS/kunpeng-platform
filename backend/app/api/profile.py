@@ -102,3 +102,10 @@ def export_profile(user: User = Depends(current_user), db: Session = Depends(get
                          for c in db.scalars(select(Certificate)
                                              .where(Certificate.user_id == user.id)).all()],
     }
+
+
+@router.post("/profile/onboard-done")
+def onboard_done(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    user.onboard_done = 1
+    db.commit()
+    return {"ok": True}

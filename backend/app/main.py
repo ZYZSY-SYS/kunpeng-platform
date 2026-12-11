@@ -4,24 +4,30 @@ from __future__ import annotations
 import pathlib
 
 from fastapi import FastAPI
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from .api import (
-    admin, auth, battle, certificates, community, competencies, courses, goals,
-    jobs, milestones, path, profile, projects, quiz, resources, tasks, workbench,
+    admin, agent, ai, ai_teacher, auth, battle, career, certificates, chain,
+    community, competencies, courses, goals, hardware, hire, interview, interview_invites, jobs, messages,
+    milestones, path, profile, projects, quiz, resources, sandbox, tasks,
+    uploads, voice, workbench,
 )
 from .core.config import settings
 
 app = FastAPI(title=settings.APP_NAME, version="2.0.0",
               description="项目二 v2 · 鲲鹏创新人才培养平台（能力驱动）")
 
+app.add_middleware(GZipMiddleware, minimum_size=800)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"],
                    allow_headers=["*"], allow_credentials=False)
 
 STATIC = pathlib.Path(__file__).resolve().parents[1] / "static"
+(STATIC / "uploads").mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=STATIC / "uploads"), name="uploads")
 
 
 @app.middleware("http")
@@ -36,8 +42,10 @@ async def no_cache(request, call_next):
     return resp
 
 
-for r in (auth, courses, competencies, milestones, workbench, path, jobs, resources,
-          profile, quiz, certificates, tasks, community, goals, battle, projects, admin):
+for r in (auth, courses, competencies, milestones, workbench, path, jobs,
+          resources, profile, quiz, certificates, tasks, community, goals,
+          battle, projects, admin, uploads, voice, agent, ai, interview, sandbox,
+          messages, ai_teacher, career, hire, chain, hardware, interview_invites):
     app.include_router(r.router)
 
 

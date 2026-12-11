@@ -32,6 +32,7 @@ class User(Base):
     goal: Mapped[str | None] = mapped_column(String(30), nullable=True)       # 求职/考证/转岗/兴趣/竞赛
     weekly_hours: Mapped[int] = mapped_column(Integer, default=6)
     streak: Mapped[int] = mapped_column(Integer, default=0)
+    onboard_done: Mapped[int] = mapped_column(Integer, default=0)
     best_streak: Mapped[int] = mapped_column(Integer, default=0)
     last_active_on: Mapped[str | None] = mapped_column(String(20), nullable=True)
     is_active: Mapped[int] = mapped_column(Integer, default=1)
@@ -73,6 +74,7 @@ class Course(Base):
     color_to: Mapped[str | None] = mapped_column(String(16), nullable=True)
     summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     outcomes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tags: Mapped[str | None] = mapped_column(String(160), nullable=True)
     teacher_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="published")
     created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
@@ -96,6 +98,11 @@ class Lesson(Base):
     kind: Mapped[str] = mapped_column(String(20), default="video")  # video/lab/quiz
     duration_min: Mapped[int] = mapped_column(Integer, default=20)
     content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    quiz_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    sandbox_task_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    video_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    attachment_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    attachment_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     sort: Mapped[int] = mapped_column(Integer, default=0)
 
 
@@ -189,7 +196,9 @@ class Certificate(Base):
     competency_id: Mapped[int] = mapped_column(Integer, index=True)
     title: Mapped[str] = mapped_column(String(120))
     url: Mapped[str | None] = mapped_column(String(300), nullable=True)
-    kind: Mapped[str] = mapped_column(String(16), default="cert")   # cert/project/paper
+    kind: Mapped[str] = mapped_column(String(16), default="cert")   # cert/project/paper/route
+    issuer: Mapped[str] = mapped_column(String(16), default="platform")  # platform/enterprise
+    issuer_name: Mapped[str | None] = mapped_column(String(80), nullable=True)
     weight: Mapped[int] = mapped_column(Integer, default=20)
     status: Mapped[str] = mapped_column(String(16), default="pending")  # pending/approved/rejected
     note: Mapped[str | None] = mapped_column(String(300), nullable=True)
@@ -242,6 +251,7 @@ class Job(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     hr_name: Mapped[str | None] = mapped_column(String(30), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="open")
+    course_ids: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
 
@@ -523,4 +533,241 @@ class ProjectSubmission(Base):
     status: Mapped[str] = mapped_column(String(12), default="pending")  # pending/approved/rejected
     feedback: Mapped[str | None] = mapped_column(String(300), nullable=True)
     score: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class InterviewSession(Base):
+    """AI 面试：一次会话包含连续追问与评分报告。"""
+    __tablename__ = "interview_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    job_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    title: Mapped[str] = mapped_column(String(120))
+    status: Mapped[str] = mapped_column(String(12), default="active")  # active/done
+    planned: Mapped[str | None] = mapped_column(Text, nullable=True)   # JSON 题目计划
+    cur: Mapped[int] = mapped_column(Integer, default=0)
+    score: Mapped[int] = mapped_column(Integer, default=0)
+    report: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class InterviewTurn(Base):
+    __tablename__ = "interview_turns"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(Integer, index=True)
+    order: Mapped[int] = mapped_column(Integer, default=1)
+    category: Mapped[str] = mapped_column(String(30), default="通用")
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str | None] = mapped_column(Text, nullable=True)
+    score: Mapped[int] = mapped_column(Integer, default=0)
+    feedback: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_followup: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+class Conversation(Base):
+    """一对一会话：user_a_id < user_b_id 保证唯一。"""
+    __tablename__ = "conversations"
+    __table_args__ = (UniqueConstraint("user_a_id", "user_b_id", name="uq_conv_pair"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_a_id: Mapped[int] = mapped_column(Integer, index=True)
+    user_b_id: Mapped[int] = mapped_column(Integer, index=True)
+    updated_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class Message(Base):
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    conversation_id: Mapped[int] = mapped_column(Integer, index=True)
+    sender_id: Mapped[int] = mapped_column(Integer, index=True)
+    content: Mapped[str] = mapped_column(Text)
+    attachment_url: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    attachment_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    attachment_kind: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+    read_at: Mapped[str | None] = mapped_column(DateTime, nullable=True)
+
+class LearningTask(Base):
+    """教师发布的学习任务（可挂课程，按截止日期提醒学生）。"""
+    __tablename__ = "learning_tasks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    course_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    class_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    due_date: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    points: Mapped[int] = mapped_column(Integer, default=0)
+    kind: Mapped[str] = mapped_column(String(20), default="file")
+    sandbox_task_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class CourseVideo(Base):
+    """教师发布的视频内容。"""
+    __tablename__ = "course_videos"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    url: Mapped[str] = mapped_column(String(400))
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+class ClassGroup(Base):
+    """班级：社会班 / 在校班，可绑定一门课程。"""
+    __tablename__ = "class_groups"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    kind: Mapped[str] = mapped_column(String(20), default="campus")
+    course_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class ClassMember(Base):
+    __tablename__ = "class_members"
+    __table_args__ = (UniqueConstraint("class_id", "user_id", name="uq_class_member"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    class_id: Mapped[int] = mapped_column(Integer, index=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    joined_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+class TaskSubmission(Base):
+    """学生作业提交（文字 + 文件/图片/视频）。"""
+    __tablename__ = "task_submissions"
+    __table_args__ = (UniqueConstraint("task_id", "student_id", name="uq_task_student"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    task_id: Mapped[int] = mapped_column(Integer, index=True)
+    student_id: Mapped[int] = mapped_column(Integer, index=True)
+    content: Mapped[str | None] = mapped_column(Text, nullable=True)
+    attachment_url: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    attachment_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    language: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class AssignmentTemplate(Base):
+    """教师保存的作业模板，可多次发布到不同班级。"""
+    __tablename__ = "assignment_templates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    due_date: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    points: Mapped[int] = mapped_column(Integer, default=0)
+    kind: Mapped[str] = mapped_column(String(20), default="file")
+    sandbox_task_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class CourseAnnouncement(Base):
+    """课程通知公告（课堂页左栏）。"""
+    __tablename__ = "course_announcements"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    course_id: Mapped[int] = mapped_column(Integer, index=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    content: Mapped[str] = mapped_column(Text)
+    scope: Mapped[str] = mapped_column(String(20), default="统一发布")
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class CourseCheckin(Base):
+    """课堂签到：每人每课每天一次。"""
+    __tablename__ = "course_checkins"
+    __table_args__ = (UniqueConstraint("course_id", "user_id", "day", name="uq_checkin_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    course_id: Mapped[int] = mapped_column(Integer, index=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    day: Mapped[str] = mapped_column(String(10), index=True)
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class CheckinSession(Base):
+    """签到会话：点击 / 二维码 / 位置签到，可限时。"""
+    __tablename__ = "checkin_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    class_id: Mapped[int] = mapped_column(Integer, index=True)
+    course_id: Mapped[int] = mapped_column(Integer, index=True)
+    teacher_id: Mapped[int] = mapped_column(Integer, index=True)
+    mode: Mapped[str] = mapped_column(String(20), default="click")
+    duration_min: Mapped[int] = mapped_column(Integer, default=30)
+    location: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    code: Mapped[str] = mapped_column(String(10), default="")
+    open_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+    close_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class HardwareSubmission(Base):
+    """工程能力提交：电路图 / EDA / 网表 / 程序包，供 AI 检测与企业评审。"""
+    __tablename__ = "hardware_submissions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    job_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    title: Mapped[str] = mapped_column(String(120), default="硬件与代码提交")
+    category: Mapped[str] = mapped_column(String(24), default="hardware")
+    lab_task_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    checkpoints_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mode: Mapped[str] = mapped_column(String(12), default="practice")
+    task_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    project_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    circuit_image: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    eda_file: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    netlist_file: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    program_file: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    recording: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    software: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    links: Mapped[str | None] = mapped_column(Text, nullable=True)
+    ai_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    ai_feedback: Mapped[str | None] = mapped_column(Text, nullable=True)
+    status: Mapped[str] = mapped_column(String(16), default="submitted")
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class InterviewInvite(Base):
+    """企业 AI 面试邀请链接。"""
+    __tablename__ = "interview_invites"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    token: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    job_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    direction: Mapped[str] = mapped_column(String(30), default="network")
+    title: Mapped[str] = mapped_column(String(120), default="企业 AI 面试")
+    created_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    candidate_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    used_at: Mapped[str | None] = mapped_column(DateTime, nullable=True)
+    expires_at: Mapped[str | None] = mapped_column(DateTime, nullable=True)
+    status: Mapped[str] = mapped_column(String(12), default="open")
+    created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())
+
+
+class LabTask(Base):
+    """真实工具实验任务：题干、需求评分点、关键节点截图、格式要求。"""
+    __tablename__ = "lab_tasks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    category: Mapped[str] = mapped_column(String(24), index=True)
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    requirements_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    checkpoints_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    formats: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    recording_required: Mapped[int] = mapped_column(Integer, default=1)
     created_at: Mapped[str] = mapped_column(DateTime, server_default=func.now())

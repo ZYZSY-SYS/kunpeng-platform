@@ -4,7 +4,7 @@ from __future__ import annotations
 
 def test_list_resources(client, h1):
     d = client.get("/api/resources", headers=h1).json()
-    assert d["total"] == 45
+    assert d["total"] == 61
     assert d["kinds"] and d["providers"]
     providers = {p["name"] for p in d["providers"]}
     assert {"MDN", "W3School", "GitHub", "华为人才在线"} <= providers
@@ -44,7 +44,7 @@ def test_resources_public(client):
     """学习资源对未登录开放浏览。"""
     d = client.get("/api/resources")
     assert d.status_code == 200
-    assert d.json()["total"] == 45
+    assert d.json()["total"] == 61
 
 
 def test_admin_resource_crud(client, ht):

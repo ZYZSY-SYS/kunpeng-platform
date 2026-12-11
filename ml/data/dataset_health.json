@@ -1,0 +1,187 @@
+{
+  "files": {
+    "E:\\通用文件夹\\学习文件\\2026.9-2027.2\\实践课\\project2-v2\\ml\\data\\interview_sft.jsonl": {
+      "file_rows": 1,
+      "bad_json_lines": 0,
+      "schema_ok": 1,
+      "schema_ok_rate": 1.0,
+      "label_json_ok": 1,
+      "label_json_rate": 1.0,
+      "questions": 1,
+      "directions": {
+        "综合模拟面试": 1
+      },
+      "direction_balance": 1.0,
+      "categories": {
+        "开场": 1
+      },
+      "score": {
+        "avg": 50,
+        "median": 50,
+        "p10": 50,
+        "p90": 50,
+        "min": 50,
+        "max": 50,
+        "bins": {
+          "50-59": 1
+        },
+        "in_range_rate": 1.0,
+        "zero_count": 0
+      },
+      "length_chars": {
+        "user_avg": 69,
+        "user_max": 69,
+        "answer_avg": 10,
+        "answer_median": 10,
+        "answer_max": 10,
+        "label_avg": 102
+      },
+      "duplicates": {
+        "exact_dup_rows": 0,
+        "exact_dup_rate": 0.0,
+        "unique_rows": 1,
+        "dup_question_answer_pairs": 0
+      },
+      "quality": {
+        "empty_answer_rate": 0.0,
+        "dimensions_rate": 0.0,
+        "dimensions_sum_ok_rate": 0.0,
+        "followup_rate": 0.0
+      }
+    },
+    "E:\\通用文件夹\\学习文件\\2026.9-2027.2\\实践课\\project2-v2\\ml\\data\\synthetic_sft.jsonl": {
+      "file_rows": 416,
+      "bad_json_lines": 0,
+      "schema_ok": 416,
+      "schema_ok_rate": 1.0,
+      "label_json_ok": 416,
+      "label_json_rate": 1.0,
+      "questions": 32,
+      "directions": {
+        "网络工程技术": 104,
+        "硬件理解与画图": 104,
+        "计算机组成原理": 104,
+        "编程能力": 104
+      },
+      "direction_balance": 1.0,
+      "categories": {
+        "网络": 104,
+        "硬件": 104,
+        "计组": 104,
+        "编程": 91,
+        "编码": 13
+      },
+      "score": {
+        "avg": 63.1,
+        "median": 69.0,
+        "p10": 14,
+        "p90": 96,
+        "min": 0,
+        "max": 99,
+        "bins": {
+          "0-9": 37,
+          "10-19": 10,
+          "20-29": 17,
+          "30-39": 28,
+          "40-49": 31,
+          "50-59": 36,
+          "60-69": 50,
+          "70-79": 42,
+          "80-89": 64,
+          "90-100": 101
+        },
+        "in_range_rate": 1.0,
+        "zero_count": 25
+      },
+      "length_chars": {
+        "user_avg": 171.4,
+        "user_max": 323,
+        "answer_avg": 93.7,
+        "answer_median": 63.5,
+        "answer_max": 244,
+        "label_avg": 203.0
+      },
+      "duplicates": {
+        "exact_dup_rows": 0,
+        "exact_dup_rate": 0.0,
+        "unique_rows": 416,
+        "dup_question_answer_pairs": 8
+      },
+      "quality": {
+        "empty_answer_rate": 0.0505,
+        "dimensions_rate": 1.0,
+        "dimensions_sum_ok_rate": 1.0,
+        "followup_rate": 0.6947
+      }
+    }
+  },
+  "combined": {
+    "file_rows": 417,
+    "bad_json_lines": 0,
+    "schema_ok": 417,
+    "schema_ok_rate": 1.0,
+    "label_json_ok": 417,
+    "label_json_rate": 1.0,
+    "questions": 33,
+    "directions": {
+      "网络工程技术": 104,
+      "硬件理解与画图": 104,
+      "计算机组成原理": 104,
+      "编程能力": 104,
+      "综合模拟面试": 1
+    },
+    "direction_balance": 0.01,
+    "categories": {
+      "网络": 104,
+      "硬件": 104,
+      "计组": 104,
+      "编程": 91,
+      "编码": 13,
+      "开场": 1
+    },
+    "score": {
+      "avg": 63.1,
+      "median": 69,
+      "p10": 14,
+      "p90": 96,
+      "min": 0,
+      "max": 99,
+      "bins": {
+        "0-9": 37,
+        "10-19": 10,
+        "20-29": 17,
+        "30-39": 28,
+        "40-49": 31,
+        "50-59": 37,
+        "60-69": 50,
+        "70-79": 42,
+        "80-89": 64,
+        "90-100": 101
+      },
+      "in_range_rate": 1.0,
+      "zero_count": 25
+    },
+    "length_chars": {
+      "user_avg": 171.1,
+      "user_max": 323,
+      "answer_avg": 93.5,
+      "answer_median": 63,
+      "answer_max": 244,
+      "label_avg": 202.7
+    },
+    "duplicates": {
+      "exact_dup_rows": 0,
+      "exact_dup_rate": 0.0,
+      "unique_rows": 417,
+      "dup_question_answer_pairs": 8
+    },
+    "quality": {
+      "empty_answer_rate": 0.0504,
+      "dimensions_rate": 0.9976,
+      "dimensions_sum_ok_rate": 0.9976,
+      "followup_rate": 0.693
+    }
+  },
+  "missing_files": [],
+  "generated_at": "2026-12-09"
+}

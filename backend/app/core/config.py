@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "鲲鹏创新人才培养平台"
     DATABASE_URL: str = f"sqlite:///{(ROOT / 'db' / 'kunpeng.db').as_posix()}"
     SECRET_KEY: str = "dev-secret-change-me"
-    TOKEN_TTL_MINUTES: int = 480
+    TOKEN_TTL_MINUTES: int = 10080
     LLM_API_KEY: str = ""
     LLM_BASE_URL: str = "https://api.deepseek.com"
     LLM_MODEL: str = "deepseek-chat"

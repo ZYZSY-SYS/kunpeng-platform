@@ -1,0 +1,38 @@
+{
+  "rows": 416,
+  "questions": 32,
+  "directions": {
+    "网络工程技术": 104,
+    "硬件理解与画图": 104,
+    "计算机组成原理": 104,
+    "编程能力": 104
+  },
+  "tiers": {
+    "average": 96,
+    "good": 96,
+    "poor": 64,
+    "weak": 64,
+    "excellent": 96
+  },
+  "score_bins": {
+    "0-9": 37,
+    "10-19": 10,
+    "20-29": 17,
+    "30-39": 28,
+    "40-49": 31,
+    "50-59": 36,
+    "60-69": 50,
+    "70-79": 42,
+    "80-89": 64,
+    "90-100": 101
+  },
+  "score_min": 0,
+  "score_max": 99,
+  "score_avg": 63.1,
+  "answer_len_avg": 93.7,
+  "followup_rate": 0.695,
+  "exact_duplicate_rate": 0.0,
+  "unique_rows": 416,
+  "seed": 42,
+  "points_ratio": 0.75
+}

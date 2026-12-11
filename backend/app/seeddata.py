@@ -46,6 +46,9 @@ COURSE_META = {
     "K-C11": {"level": "入门", "disciplines": ["硬件", "系统云"]},
     "K-C12": {"level": "实战", "disciplines": ["硬件", "系统云"]},
     "K-C13": {"level": "进阶", "disciplines": ["AI", "软件"]},
+    "K-C14": {"level": "进阶", "disciplines": ["系统云", "软件"]},
+    "K-C15": {"level": "进阶", "disciplines": ["软件"]},
+    "K-C16": {"level": "实战", "disciplines": ["AI", "硬件"]},
 }
 
 
@@ -442,6 +445,82 @@ COURSES = [
             ]),
         ],
     },
+    {
+        "code": "K-C14", "title": "Kubernetes 容器编排实战", "subtitle": "从 Pod 到灰度发布",
+        "domain": "系统", "kind": "实验", "hours": 18, "emoji": "☸️",
+        "from": "#0f172a", "to": "#38bdf8",
+        "tags": "K8s,容器,发布,排障",
+        "summary": "以真实部署任务驱动：把应用容器化、用 Deployment 管理、做滚动与灰度发布，"
+                   "最后用 Helm 交付并处理线上排障。",
+        "outcomes": "能独立部署一个可回滚的服务;会看 Pod 事件定位问题;能用 Helm 交付",
+        "chapters": [
+            ("第一章 容器与 Pod", "先把应用装进盒子", [
+                ("容器运行时与镜像", "video", 22),
+                ("Pod 与 Deployment", "video", 26),
+                ("实验：部署第一个应用", "lab", 40),
+            ]),
+            ("第二章 服务与发布", "让流量可控", [
+                ("Service 与 Ingress", "video", 24),
+                ("滚动更新与回滚", "video", 24),
+                ("实验：灰度发布", "lab", 40),
+            ]),
+            ("第三章 排障与交付", "出问题怎么查", [
+                ("常见故障排查", "video", 26),
+                ("用 Helm 交付", "video", 26),
+                ("综合自测：容器编排", "quiz", 30),
+            ]),
+        ],
+    },
+    {
+        "code": "K-C15", "title": "数据仓库与湖仓一体入门", "subtitle": "从建模到看板",
+        "domain": "数据库", "kind": "实验", "hours": 20, "emoji": "🏛️",
+        "from": "#7c2d12", "to": "#f59e0b",
+        "tags": "数仓,维度建模,ETL,指标",
+        "summary": "从维度建模讲到湖仓与 ETL，最终做一个能讲清口径的指标看板。",
+        "outcomes": "能设计订单数仓模型;能搭一条离线数据管道;能定义并解释指标口径",
+        "chapters": [
+            ("第一章 数仓建模", "先把表设计对", [
+                ("维度建模基础", "video", 24),
+                ("事实表与维度表", "video", 26),
+                ("实验：设计订单数仓", "lab", 40),
+            ]),
+            ("第二章 湖仓与管道", "数据怎么流", [
+                ("数据湖与湖仓一体", "video", 24),
+                ("ETL 与数据管道", "video", 26),
+                ("实验：搭一条离线管道", "lab", 45),
+            ]),
+            ("第三章 指标与看板", "让数字能解释", [
+                ("指标口径设计", "video", 24),
+                ("看板与数据故事", "video", 24),
+                ("综合自测：数据仓库", "quiz", 30),
+            ]),
+        ],
+    },
+    {
+        "code": "K-C16", "title": "边缘 AI 推理部署", "subtitle": "把模型送到设备上",
+        "domain": "AI", "kind": "项目", "hours": 16, "emoji": "📡",
+        "from": "#064e3b", "to": "#34d399",
+        "tags": "边缘AI,昇腾,模型部署,远程运维",
+        "summary": "面向边缘场景：模型转换与量化、设备选型、远程部署与升级，最后做性能与效果评估。",
+        "outcomes": "能把模型部署到边缘设备;会做远程批量升级;能评估推理效果",
+        "chapters": [
+            ("第一章 边缘推理", "模型怎么上设备", [
+                ("边缘 AI 场景与约束", "video", 22),
+                ("模型转换与量化", "video", 26),
+                ("实验：模型上边缘", "lab", 40),
+            ]),
+            ("第二章 设备与远程", "人不到现场", [
+                ("边缘设备选型", "video", 24),
+                ("远程部署与升级", "video", 26),
+                ("实验：远程批量部署", "lab", 45),
+            ]),
+            ("第三章 运维与评估", "效果怎么量化", [
+                ("推理性能观测", "video", 24),
+                ("效果评估与回归", "video", 24),
+                ("综合自测：边缘 AI", "quiz", 30),
+            ]),
+        ],
+    },
 ]
 
 # 课程 -> 能力贡献
@@ -461,6 +540,9 @@ COURSE_COMPETENCIES = {
     "K-C11": [("KP-HW-01", 50), ("KP-HW-02", 45), ("KP-HW-03", 30), ("KP-SYS-01", 10)],
     "K-C12": [("KP-HW-04", 55), ("KP-HW-01", 15), ("KP-CLOUD-01", 10)],
     "K-C13": [("KP-AI-03", 60), ("KP-AI-01", 20), ("KP-SW-02", 20), ("KP-PERF-03", 10)],
+    "K-C14": [("KP-CLOUD-02", 50), ("KP-CLOUD-01", 20), ("KP-SYS-03", 10), ("KP-PERF-03", 10)],
+    "K-C15": [("KP-DB-01", 30), ("KP-DB-05", 20), ("KP-SW-01", 20), ("KP-PERF-03", 10)],
+    "K-C16": [("KP-AI-02", 30), ("KP-HW-04", 25), ("KP-AI-01", 15), ("KP-CLOUD-01", 10)],
 }
 
 # 随堂测验：每门课 2 题，挂在课时上（lesson 为课程内课时序号，0 起）
@@ -612,8 +694,69 @@ COMMUNITY = [
                         "评估要有一份 50 条的人工标注集，否则调参全靠感觉。", "comments": []},
         ],
     },
+    {
+        "owner": "teacher01", "title": "鲲鹏迁移高频坑位合集（CSDN 整理）", "emoji": "🧰",
+        "competency": "KP-MIG-02", "tags": "迁移,踩坑,CSDN,glibc",
+        "desc": "把 CSDN 上问得最多的迁移问题整理成帖，欢迎补充你踩过的坑。",
+        "posts": [
+            {"author": "student01",
+             "content": "迁移后进程启动报 GLIBC_2.28 not found，CentOS 7 上怎么处理？",
+             "comments": [
+                 {"author": "teacher01",
+                  "content": "两条路：迁到 openEuler/新系统，或在目标机编译兼容的 glibc。先把依赖清单拉出来再动手。"},
+                 {"author": "student02", "content": "我们最后是整机迁到 openEuler 解决的。"}]},
+            {"author": "teacher02",
+             "content": "经验：x86 迁 ARM，先把纯 Python 依赖和带 C 扩展的包分开处理，前者通常直接可用，后者重点看编译选项。",
+             "comments": []},
+        ],
+    },
+    {
+        "owner": "student02", "title": "openGauss 慢 SQL 调优实战（CSDN 常见案例）", "emoji": "🐢",
+        "competency": "KP-DB-05", "tags": "openGauss,SQL,执行计划,索引",
+        "desc": "照着 CSDN 案例练手后整理的笔记：先看执行计划，再谈加索引。",
+        "posts": [
+            {"author": "student02",
+             "content": "案例：一条 join 查询 3 秒，EXPLAIN 发现全表扫描；补了联合索引 (a,b) 后降到 200ms。注意最左前缀。",
+             "comments": [
+                 {"author": "teacher02",
+                  "content": "补充：统计信息过期也会让优化器选错计划，定期 ANALYZE。"}]},
+        ],
+    },
+    {
+        "owner": "teacher02", "title": "昇腾 CANN 环境配置避坑指南", "emoji": "⚙️",
+        "competency": "KP-AI-02", "tags": "昇腾,CANN,驱动,版本匹配",
+        "desc": "驱动、固件、CANN、torch_npu 的版本关系，装之前先看这张表。",
+        "posts": [
+            {"author": "teacher02",
+             "content": "驱动/固件/CANN 三者版本必须匹配，torch_npu 要和 torch 版本对应。装之前先查官方兼容矩阵。",
+             "comments": [
+                 {"author": "student01",
+                  "content": "我遇到过驱动装了但 npu-smi 看不到卡，最后发现是固件没升级。"}]},
+        ],
+    },
+    {
+        "owner": "teacher01", "title": "openEuler 替代 CentOS 迁移清单", "emoji": "📋",
+        "competency": "KP-SYS-02", "tags": "openEuler,CentOS,迁移,运维",
+        "desc": "从 CSDN 高频问题里提炼的检查项，迁移前逐条过一遍。",
+        "posts": [
+            {"author": "teacher01",
+             "content": "清单：包管理换 dnf；firewalld 默认开启；SELinux 策略；systemd 服务名；cron 时区。先跑兼容性扫描再切。",
+             "comments": [
+                 {"author": "student02", "content": "还有 ntp/chrony 的配置，时间不同步会影响集群。"}]},
+        ],
+    },
+    {
+        "owner": "teacher02", "title": "服务器 BMC 固件升级翻车记录", "emoji": "🖥️",
+        "competency": "KP-HW-02", "tags": "BMC,固件,硬件,排障",
+        "desc": "升级固件把机器搞挂过一次，记录一下流程和回滚。",
+        "posts": [
+            {"author": "teacher02",
+             "content": "教训：升级前先导出配置、确认电源冗余、准备回滚包；升级中不要断电。我们那次是升级到一半网络抖了。",
+             "comments": [
+                 {"author": "teacher01", "content": "对，BMC 升级最好走带外，别在业务高峰期做。"}]},
+        ],
+    },
 ]
-
 # 积分商城（积分可以兑换的权益）
 REWARDS = [
     ("ARCHIVE", "能力档案精致模板", "解锁更正式的求职档案排版", 50, "perk"),
@@ -650,6 +793,120 @@ PROJECTS = [
         ],
         "comps": [("KP-DB-04", 40), ("KP-DB-02", 20), ("KP-PERF-03", 10)],
     },
+    {
+        "code": "P-03", "title": "云原生部署交付实战", "difficulty": "实战", "hours": 18,
+        "team": "个人", "emoji": "☸️", "tags": "K8s,交付,发布,回滚",
+        "subtitle": "把一个服务部署上 K8s，并能回滚",
+        "scenario": "为教学平台做一次容器化交付：镜像、部署、灰度、回滚，并留下可复现的交付文档。",
+        "tasks": [
+            ("容器化与镜像", "写 Dockerfile，构建可运行镜像", "提交镜像与构建说明"),
+            ("部署与发布", "用 Deployment + Service 上线，做一次灰度", "提交发布记录"),
+            ("回滚与交付文档", "演示一次回滚，写清交付步骤", "提交交付文档"),
+        ],
+        "comps": [("KP-CLOUD-02", 35), ("KP-SYS-03", 20), ("KP-PERF-03", 10)],
+    },
+    {
+        "code": "P-04", "title": "数据看板与指标项目", "difficulty": "进阶", "hours": 14,
+        "team": "个人", "emoji": "📊", "tags": "数仓,指标,看板",
+        "subtitle": "把业务问题变成一个可解释的看板",
+        "scenario": "围绕订单业务设计 3 个核心指标，完成建模、口径说明和看板展示。",
+        "tasks": [
+            ("指标与口径设计", "定义指标、分子分母和数据来源", "提交指标文档"),
+            ("建模与数据准备", "设计表结构并准备样例数据", "提交模型与数据说明"),
+            ("看板与解读", "做一页看板，并解释每个数字", "提交看板与解读"),
+        ],
+        "comps": [("KP-DB-01", 30), ("KP-SW-01", 20), ("KP-PERF-03", 10)],
+    },
+    {
+        "code": "P-05", "title": "openGauss 性能调优实战", "difficulty": "实战", "hours": 12,
+        "team": "个人", "emoji": "🚀", "tags": "SQL,索引,执行计划",
+        "subtitle": "把一条 3 秒的 SQL 优化到 200ms",
+        "scenario": "线上报表查询变慢，需要定位瓶颈、设计索引并给出可复现的优化前后对比。",
+        "tasks": [
+            ("执行计划分析", "用 EXPLAIN 找出全表扫描与高代价算子", "提交执行计划与结论"),
+            ("索引与改写", "设计索引或改写 SQL，并说明取舍", "提交优化方案"),
+            ("压测对比", "给出优化前后耗时对比与风险", "提交对比报告"),
+        ],
+        "comps": [("KP-DB-05", 30), ("KP-PERF-01", 20), ("KP-DB-01", 10)],
+    },
+    {
+        "code": "P-06", "title": "RAG 企业知识库实战", "difficulty": "实战", "hours": 16,
+        "team": "个人", "emoji": "🧠", "tags": "RAG,向量检索,评测",
+        "subtitle": "让模型回答有依据，并能评测",
+        "scenario": "把一份企业文档做成问答知识库：切分、召回、生成、评测，形成可解释的链路。",
+        "tasks": [
+            ("文档切分与召回", "设计切分策略并验证召回效果", "提交切分与召回记录"),
+            ("生成与引用", "让回答带出处，减少幻觉", "提交示例与说明"),
+            ("评测集与结论", "构造 20 条评测并给出结论", "提交评测报告"),
+        ],
+        "comps": [("KP-AI-03", 35), ("KP-AI-01", 20), ("KP-SW-02", 10)],
+    },
+
+
+]
+
+# 代码沙盒任务：浏览器内执行，提交通过后计入能力证据
+SANDBOX_TASKS = [
+    {"id": "SB-1", "title": "统计字符出现次数", "lang": "js", "level": "入门",
+     "comp": "KP-SW-01", "course": "K-C6",
+     "desc": "实现 countChars(s)，返回每个字符出现次数。字符串可能为空。",
+     "starter": "function countChars(s) {\n  // 返回对象，例如 'aab' -> {a:2,b:1}\n}\n",
+     "fn": "countChars",
+     "tests": [{"args": ["aab"], "expect": {"a": 2, "b": 1}},
+               {"args": [""], "expect": {}},
+               {"args": ["aba"], "expect": {"a": 2, "b": 1}}],
+     "solution": "function countChars(s) {\n  const m = {};\n  for (const c of s) m[c] = (m[c] || 0) + 1;\n  return m;\n}",
+     "explain": "遍历字符串，用对象累计每个字符；空字符串自然返回空对象。"},
+    {"id": "SB-2", "title": "数组去重并保持顺序", "lang": "js", "level": "入门",
+     "comp": "KP-SW-01", "course": "K-C9",
+     "desc": "实现 dedupe(arr)，去掉重复元素并保持首次出现顺序。",
+     "starter": "function dedupe(arr) {\n  // 返回新数组\n}\n",
+     "fn": "dedupe",
+     "tests": [{"args": [[1, 2, 2, 3, 1]], "expect": [1, 2, 3]},
+               {"args": [[]], "expect": []},
+               {"args": [["a", "b", "a"]], "expect": ["a", "b"]}],
+     "solution": "function dedupe(arr) {\n  const seen = new Set();\n  const out = [];\n  for (const x of arr) {\n    if (!seen.has(x)) { seen.add(x); out.push(x); }\n  }\n  return out;\n}",
+     "explain": "用 Set 记录出现过的值，再按原顺序收集，复杂度 O(n)。"},
+    {"id": "SB-4", "title": "统计字符（Python）", "lang": "python", "level": "入门",
+     "comp": "KP-SW-01", "course": "K-C6",
+     "desc": "读入一行字符串，按字符首次出现顺序输出 c:count，用空格分隔；空输入输出空行。",
+     "starter": "import sys\ns = sys.stdin.readline().rstrip(\"\\n\")\n# 在这里实现\n",
+     "fn": None,
+     "tests": [{"stdin": "aab\n", "expect": "a:2 b:1"},
+               {"stdin": "\n", "expect": ""},
+               {"stdin": "aba\n", "expect": "a:2 b:1"}],
+     "solution": "import sys\ns = sys.stdin.readline().rstrip(\"\\n\")\nseen = []\ncounts = {}\nfor c in s:\n    if c not in counts:\n        seen.append(c)\n    counts[c] = counts.get(c, 0) + 1\nprint(\" \".join(f\"{c}:{counts[c]}\" for c in seen))",
+     "explain": "用 dict 计数、list 记录首次出现顺序，最后按顺序拼接输出。"},
+    {"id": "SB-3", "title": "合并区间", "lang": "js", "level": "进阶",
+     "comp": "KP-PERF-01", "course": "K-C7",
+     "desc": "实现 merge(intervals)，合并所有重叠区间，返回按起点排序的结果。",
+     "starter": "function merge(intervals) {\n  // intervals: [[1,3],[2,6],[8,10]] -> [[1,6],[8,10]]\n}\n",
+     "fn": "merge",
+     "tests": [{"args": [[[1, 3], [2, 6], [8, 10]]], "expect": [[1, 6], [8, 10]]},
+               {"args": [[[1, 4], [4, 5]]], "expect": [[1, 5]]},
+               {"args": [[]], "expect": []}],
+     "solution": "function merge(intervals) {\n  if (!intervals.length) return [];\n  const a = intervals.slice().sort((x, y) => x[0] - y[0]);\n  const out = [a[0].slice()];\n  for (const [s, e] of a.slice(1)) {\n    const last = out[out.length - 1];\n    if (s <= last[1]) last[1] = Math.max(last[1], e);\n    else out.push([s, e]);\n  }\n  return out;\n}",
+     "explain": "先按起点排序，再逐个合并：与上一个区间重叠就扩右端点，否则开新区间。"},
+
+    {"id": "SB-5", "title": "单词计数（Python）", "lang": "python", "level": "入门",
+     "comp": "KP-SW-01", "course": "K-C9",
+     "desc": "读入一行英文，按首次出现顺序输出 word:count，用空格分隔。",
+     "starter": "import sys\ns = sys.stdin.readline().strip()\n# 在这里实现\n",
+     "fn": None,
+     "tests": [{"stdin": "hello world hello\n", "expect": "hello:2 world:1"},
+               {"stdin": "\n", "expect": ""},
+               {"stdin": "a b a c b\n", "expect": "a:2 b:2 c:1"}],
+     "solution": 'import sys\ns = sys.stdin.readline().strip()\nseen = []\nc = {}\nfor w in s.split():\n    if w not in c:\n        seen.append(w)\n    c[w] = c.get(w, 0) + 1\nprint(" ".join(f"{w}:{c[w]}" for w in seen))', "explain": "按空白切分，用 dict 计数并用 list 记录顺序。"},
+    {"id": "SB-6", "title": "最长无重复子串", "lang": "js", "level": "进阶",
+     "comp": "KP-PERF-01", "course": "K-C7",
+     "desc": "实现 lengthOfLongestSubstring(s)：返回不含重复字符的最长子串长度。",
+     "starter": "function lengthOfLongestSubstring(s) {\n  // 返回长度\n}\n",
+     "fn": "lengthOfLongestSubstring",
+     "tests": [{"args": ["abcabcbb"], "expect": 3},
+               {"args": [""], "expect": 0},
+               {"args": ["bbbbb"], "expect": 1}],
+     "solution": "function lengthOfLongestSubstring(s) {\n  const m = new Map();\n  let l = 0, best = 0;\n  for (let r = 0; r < s.length; r++) {\n    if (m.has(s[r])) l = Math.max(l, m.get(s[r]) + 1);\n    m.set(s[r], r);\n    best = Math.max(best, r - l + 1);\n  }\n  return best;\n}",
+     "explain": "滑动窗口：右指针扩展，遇到重复就把左指针跳到重复字符之后。"},
 ]
 
 # 演示账号的起点与学科画像
@@ -680,6 +937,12 @@ MILESTONES = [
     ("M6", "AI 应用工程师", "熟练", "🤖", "大模型应用方向",
      "能把大模型接进业务：写稳定 Prompt、搭 RAG、编排 Agent，并做基础评测。",
      [("KP-AI-01", 60), ("KP-AI-03", 60), ("KP-SW-02", 50)]),
+    ("M7", "云原生工程师", "熟练", "☁️", "云与容器方向",
+     "能容器化交付、用 K8s 部署与回滚，并处理常见服务与发布问题。",
+     [("KP-CLOUD-01", 60), ("KP-CLOUD-02", 60), ("KP-SYS-03", 50)]),
+    ("M8", "数据平台工程师", "熟练", "🏛️", "数据仓库方向",
+     "能设计数仓模型、搭离线管道，并把指标口径讲清楚。",
+     [("KP-DB-01", 70), ("KP-DB-05", 60), ("KP-SW-01", 50)]),
 ]
 
 # 岗位：title, company, city, smin, smax, edu, exp, tags, desc, hr, requirements[(能力, 阈值)]
@@ -720,6 +983,55 @@ JOBS = [
      "大模型,RAG,Agent,Python",
      "负责把大模型能力接入业务系统，做 RAG 与 Agent 应用并持续评测。",
      "赵敏", [("KP-AI-01", 60), ("KP-AI-03", 60), ("KP-SW-02", 50)]),
+    ("容器平台工程师", "广州云栈信息技术有限公司", "广州", 15, 26, "本科", "1-3 年",
+     "K8s,容器,CI/CD,Linux",
+     "负责容器平台建设与维护：镜像、部署、发布与线上排障。",
+     "周涛", [("KP-CLOUD-02", 60), ("KP-CLOUD-01", 50), ("KP-SYS-03", 50)]),
+    ("数据平台工程师", "深圳数联科技有限公司", "深圳", 16, 28, "本科", "1-3 年",
+     "数仓,SQL,ETL,指标",
+     "负责数据仓库建模、离线管道与指标体系，支撑业务看板。",
+     "周涛", [("KP-DB-01", 60), ("KP-DB-05", 50), ("KP-SW-01", 40)]),
+    ("边缘 AI 工程师", "东莞智造科技有限公司", "东莞", 18, 30, "本科", "应届",
+     "边缘计算,昇腾,模型部署,远程运维",
+     "负责边缘设备上的 AI 模型部署、远程升级与效果评估。",
+     "赵敏", [("KP-AI-02", 60), ("KP-HW-04", 50), ("KP-AI-01", 40)]),
+
+    ("云平台运维工程师", "广州云栈信息技术有限公司", "广州", 12, 20, "本科", "1-3 年",
+     "openEuler,容器,监控,Ansible", "负责云平台日常运维、监控告警与自动化脚本。",
+     "周涛", [("KP-SYS-03", 45), ("KP-CLOUD-01", 45), ("KP-PERF-03", 30)]),
+    ("测试开发工程师", "深圳数联科技有限公司", "深圳", 14, 22, "本科", "应届",
+     "Python,自动化测试,接口,CI", "负责接口与端到端自动化测试，维护 CI 流水线。",
+     "周涛", [("KP-SW-01", 50), ("KP-PERF-03", 35), ("KP-SW-02", 35)]),
+    ("嵌入式软件工程师", "东莞智造科技有限公司", "东莞", 16, 26, "本科", "1-3 年",
+     "C,Linux,驱动,ARM", "负责边缘设备上的驱动开发与系统调试。",
+     "赵敏", [("KP-HW-04", 45), ("KP-SYS-01", 35), ("KP-HW-02", 25)]),
+    ("算法工程师（推荐）", "杭州智算科技有限公司", "杭州", 22, 38, "硕士", "应届",
+     "Python,推荐,特征工程,评测", "负责推荐算法迭代与离线评测。",
+     "赵敏", [("KP-AI-01", 55), ("KP-AI-02", 35), ("KP-SW-02", 30)]),
+    ("数据开发工程师", "上海数启信息技术有限公司", "上海", 15, 25, "本科", "1-3 年",
+     "SQL,数仓,ETL,调度", "负责数据仓库开发、任务调度与数据质量。",
+     "刘洋", [("KP-DB-01", 55), ("KP-DB-05", 40), ("KP-SW-01", 30)]),
+    ("解决方案工程师", "北京鲲云科技有限公司", "北京", 14, 24, "本科", "1-3 年",
+     "方案,售前,迁移,沟通", "面向客户输出迁移与算力方案，支撑售前与交付。",
+     "刘洋", [("KP-MIG-01", 40), ("KP-MIG-03", 35), ("KP-SW-02", 30)]),
+    ("交付工程师", "南京云基科技有限公司", "南京", 12, 20, "本科", "应届",
+     "Linux,数据库,部署,沟通", "负责项目交付、部署实施与客户培训。",
+     "周涛", [("KP-SYS-02", 40), ("KP-DB-02", 30), ("KP-MIG-02", 25)]),
+    ("SRE 工程师", "成都云脉科技有限公司", "成都", 18, 30, "本科", "1-3 年",
+     "Linux,K8s,监控,故障处理", "负责服务稳定性、容量与故障应急。",
+     "刘洋", [("KP-CLOUD-02", 50), ("KP-SYS-03", 45), ("KP-PERF-03", 35)]),
+    ("AI 产品经理", "武汉智联科技有限公司", "武汉", 16, 28, "本科", "1-3 年",
+     "AI,RAG,需求分析,评测", "负责 AI 应用需求定义、效果评测与迭代。",
+     "赵敏", [("KP-AI-01", 45), ("KP-AI-03", 45), ("KP-SW-02", 30)]),
+    ("后端开发工程师", "苏州云栈科技有限公司", "苏州", 15, 26, "本科", "应届",
+     "Java,Spring,MySQL,Redis", "负责业务服务开发与接口性能优化。",
+     "周涛", [("KP-SW-02", 50), ("KP-DB-02", 40), ("KP-PERF-03", 30)]),
+    ("前端开发工程师", "西安云创科技有限公司", "西安", 13, 22, "本科", "应届",
+     "JavaScript,Vue,性能,工程化", "负责 Web 前端开发与性能优化。",
+     "刘洋", [("KP-SW-02", 45), ("KP-SW-01", 35), ("KP-PERF-01", 25)]),
+    ("数据库运维工程师", "合肥数安科技有限公司", "合肥", 12, 20, "本科", "1-3 年",
+     "openGauss,备份,高可用,SQL", "负责数据库日常运维、备份恢复与高可用演练。",
+     "周涛", [("KP-DB-02", 45), ("KP-DB-04", 45), ("KP-DB-05", 30)]),
 ]
 
 USERS = [
@@ -860,6 +1172,54 @@ RESOURCES = {
         ("鲲鹏社区", "doc", "鲲鹏容器化实践", "https://www.hikunpeng.com/cn", "进阶",
          "鲲鹏 + 容器的最佳实践"),
     ],
+    "KP-CLOUD-02": [
+        ("Kubernetes", "doc", "Kubernetes 官方文档", "https://kubernetes.io/zh-cn/docs/", "进阶",
+         "Pod、Deployment、Service 全链路"),
+        ("Kubernetes", "doc", "Helm 文档", "https://helm.sh/zh/docs/", "进阶",
+         "用 Chart 交付与回滚"),
+        ("GitHub", "repo", "K8s 示例仓库", "https://github.com/kubernetes/examples", "进阶",
+         "官方示例，照着改最快"),
+    ],
+    "KP-SW-01": [
+        ("Git", "doc", "Pro Git 中文版", "https://git-scm.com/book/zh/v2", "入门",
+         "分支、合并与协作规范"),
+        ("GitHub", "doc", "GitHub Actions 文档", "https://docs.github.com/zh/actions", "进阶",
+         "把测试和构建自动化"),
+    ],
+    "KP-SW-02": [
+        ("MDN", "doc", "HTTP 与 REST 基础", "https://developer.mozilla.org/zh-CN/docs/Web/HTTP", "入门",
+         "状态码、方法与语义"),
+    ],
+    "KP-AI-03": [
+        ("Hugging Face", "doc", "RAG 概念与示例", "https://huggingface.co/docs/transformers/main/en/tasks/question_answering", "进阶",
+         "检索增强的常见做法"),
+        ("GitHub", "repo", "LangChain", "https://github.com/langchain-ai/langchain", "进阶",
+         "Agent 与工具调用参考实现"),
+    ],
+    "KP-HW-01": [
+        ("鲲鹏社区", "doc", "TaiShan 服务器产品页", "https://www.hikunpeng.com/cn", "入门",
+         "整机形态与部件说明"),
+        ("鲲鹏社区", "doc", "鲲鹏硬件兼容性查询", "https://www.hikunpeng.com/cn", "进阶",
+         "部件与系统兼容列表"),
+    ],
+    "KP-HW-02": [
+        ("鲲鹏社区", "doc", "BMC 用户指南入口", "https://www.hikunpeng.com/cn", "进阶",
+         "开局、带外巡检与固件升级"),
+        ("博客园", "blog", "BMC 带外管理实践", "https://www.cnblogs.com/", "进阶",
+         "常见操作与排障思路"),
+    ],
+    "KP-HW-03": [
+        ("鲲鹏社区", "doc", "服务器故障处理手册", "https://www.hikunpeng.com/cn", "进阶",
+         "告警含义与更换流程"),
+        ("CSDN", "blog", "硬件故障定位案例", "https://blog.csdn.net/", "进阶",
+         "从日志到部件定位"),
+    ],
+    "KP-HW-04": [
+        ("鲲鹏社区", "doc", "边缘计算方案", "https://www.hikunpeng.com/cn", "进阶",
+         "边缘设备形态与选型"),
+        ("openEuler", "doc", "边缘系统部署指南", "https://docs.openeuler.org/zh/", "进阶",
+         "边缘设备初始化与远程运维"),
+    ],
 }
 
 
@@ -937,3 +1297,56 @@ def lesson_content(course_title: str, chapter_title: str, chapter_summary: str,
 - 能复现的才算学会，能讲清楚的才算掌握。
 - 完成本节后回到课程目录，完成整门课会生成对应的**能力证据**。
 """
+
+COMMUNITY.extend([
+    {
+        "owner": "teacher02", "title": "AI 应用评测怎么做才不玄学", "emoji": "📏",
+        "competency": "KP-AI-03", "tags": "AI,评测,RAG,指标",
+        "desc": "评测集怎么建、指标怎么定，避免“感觉变好了”。",
+        "posts": [
+            {"author": "teacher02",
+             "content": "先建 50 条人工标注集，定 2-3 个可计算指标（命中率、引用正确率、拒答率），每次改动跑回归。",
+             "comments": [
+                 {"author": "student01", "content": "我们现在就是只看感觉，回去补评测集。"}]},
+        ],
+    },
+    {
+        "owner": "teacher01", "title": "校招简历里的项目怎么写", "emoji": "📄",
+        "competency": "KP-SW-02", "tags": "求职,简历,项目,表达",
+        "desc": "从面试官视角看：项目要写清背景、你的动作、结果数据。",
+        "posts": [
+            {"author": "teacher01",
+             "content": "模板：背景一句 + 你负责什么 + 怎么做 + 结果数字。别只写“参与了 XX 系统”。",
+             "comments": [
+                 {"author": "student02", "content": "那我补一下压测前后的 QPS 数据。"}]},
+        ],
+    },
+])
+
+PROJECTS.extend([
+    {
+        "code": "P-07", "title": "校招简历与面试冲刺", "difficulty": "进阶", "hours": 10,
+        "team": "个人", "emoji": "🎯", "tags": "求职,简历,面试,表达",
+        "subtitle": "把经历变成能讲的成果",
+        "scenario": "围绕一个真实项目，完成简历改写、项目讲述与模拟面试，形成可交付的求职材料。",
+        "tasks": [
+            ("简历改写", "按 STAR 重写一个项目经历", "提交简历片段"),
+            ("项目讲述", "准备 3 分钟项目介绍与追问回答", "提交讲述稿"),
+            ("模拟面试", "完成一次 AI 面试并复盘", "提交面试报告"),
+        ],
+        "comps": [("KP-SW-02", 30), ("KP-MIG-03", 15), ("KP-PERF-01", 10)],
+    },
+    {
+        "code": "P-08", "title": "校园知识库问答机器人", "difficulty": "实战", "hours": 20,
+        "team": "个人", "emoji": "🤖", "tags": "RAG,知识库,Agent,部署",
+        "subtitle": "从文档到问答，完整做一个能演示的机器人",
+        "scenario": "选一份校园文档，完成切分、召回、生成与部署，能回答 20 个真实问题。",
+        "tasks": [
+            ("知识库构建", "文档切分、向量化与检索", "提交知识库说明"),
+            ("问答链路", "实现带引用的问答接口", "提交接口与示例"),
+            ("演示与评测", "做一页演示并给出评测结论", "提交演示与评测"),
+        ],
+        "comps": [("KP-AI-03", 40), ("KP-SW-02", 20), ("KP-AI-01", 15)],
+    },
+])
+

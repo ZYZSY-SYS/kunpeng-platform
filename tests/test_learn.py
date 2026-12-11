@@ -14,8 +14,10 @@ def test_enroll_and_idempotent(client, h2):
     assert b.json()["already"] is True
 
 
-def test_lesson_requires_enroll(client, h2):
-    assert client.get("/api/lessons/1", headers=h2).status_code == 403
+def test_lesson_opens_without_enroll(client, h2):
+    r = client.get("/api/lessons/1", headers=h2)
+    assert r.status_code == 200, r.text
+    assert r.json()["lesson"]["title"]
 
 
 def test_complete_course_creates_evidence(client):

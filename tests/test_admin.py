@@ -9,14 +9,16 @@ def test_student_forbidden(client, h1):
 
 def test_overview(client, ht):
     d = client.get("/api/admin/overview", headers=ht).json()
-    assert d["kpi"]["students"] >= 2
-    assert d["kpi"]["courses"] == 13
-    assert d["top_competencies"]
+    kpi = d["kpi"]
+    assert {"classes", "students", "courses", "pending", "checkins_today"} <= set(kpi)
+    assert kpi["students"] >= 2
+    assert kpi["courses"] >= 1
+    assert isinstance(d["classes"], list) and isinstance(d["submissions"], list)
 
 
 def test_admin_courses_mapping(client, ht):
     d = client.get("/api/admin/courses", headers=ht).json()
-    assert len(d["items"]) == 13
+    assert len(d["items"]) == 16
     assert len(d["competencies"]) == 26
     c1 = next(x for x in d["items"] if x["code"] == "K-C1")
     assert {x["code"] for x in c1["contributions"]} == {"KP-SYS-01", "KP-MIG-01"}

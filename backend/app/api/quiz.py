@@ -23,8 +23,20 @@ class QuizIn(BaseModel):
 @router.get("/{lesson_id}/quiz")
 def get_quiz(lesson_id: int, user: User = Depends(current_user),
              db: Session = Depends(get_db)):
-    if not db.get(Lesson, lesson_id):
+    ls = db.get(Lesson, lesson_id)
+    if not ls:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "课时不存在")
+    if ls.quiz_json:
+        try:
+            custom = json.loads(ls.quiz_json)
+            questions = custom.get("questions", [])
+        except Exception:
+            questions = []
+        if questions:
+            return {"questions": [{"id": i + 1, "stem": x.get("stem", ""),
+                                   "options": x.get("options", [])}
+                                  for i, x in enumerate(questions)],
+                    "last": None, "custom": True}
     rows = db.scalars(select(QuizQuestion).where(QuizQuestion.lesson_id == lesson_id)
                       .order_by(QuizQuestion.sort, QuizQuestion.id)).all()
     last = db.scalar(select(QuizAttempt).where(
@@ -41,8 +53,42 @@ def get_quiz(lesson_id: int, user: User = Depends(current_user),
 @router.post("/{lesson_id}/quiz")
 def submit_quiz(lesson_id: int, body: QuizIn, user: User = Depends(current_user),
                 db: Session = Depends(get_db)):
-    if not db.get(Lesson, lesson_id):
+    ls = db.get(Lesson, lesson_id)
+    if not ls:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "课时不存在")
+    if ls.quiz_json:
+        try:
+            custom = json.loads(ls.quiz_json)
+        except Exception:
+            custom = {}
+        qs = custom.get("questions", [])
+        if qs:
+            score, details = 0, []
+            for i, x in enumerate(qs):
+                right = int(x.get("answer", 0))
+                picked = sorted(set(body.answers.get(str(i + 1), [])))
+                ok = picked == [right]
+                if ok:
+                    score += 1
+                details.append({"id": i + 1, "correct": ok, "picked": picked,
+                                "answer": [right],
+                                "explanation": x.get("explain", "") or "",
+                                "competency": ""})
+            total = max(1, len(qs))
+            pct = round(score / total * 100)
+            db.add(QuizAttempt(user_id=user.id, lesson_id=lesson_id, score=score,
+                               total=total, answers=json.dumps(body.answers, ensure_ascii=False)))
+            before = user.points or 0
+            if pct >= 60:
+                gamify.award(db, user, 10, "通过随堂测验", "quiz")
+            db.commit()
+            badges = issue_badges(db, user)
+            db.commit()
+            return {"score": score, "total": total, "pct": pct, "details": details,
+                    "evidence_created": [], "badges_earned": badges,
+                    "points": user.points,
+                    "points_gained": (user.points or 0) - before,
+                    "streak": user.streak or 0}
     rows = db.scalars(select(QuizQuestion).where(QuizQuestion.lesson_id == lesson_id)
                       .order_by(QuizQuestion.sort, QuizQuestion.id)).all()
     if not rows:

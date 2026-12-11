@@ -1,0 +1,19 @@
+# 面试模型训练依赖（ml/.venv-ml）
+# 实测环境：Windows 11 + Python 3.12.10 + RTX 5070 Ti Laptop 12GB + 驱动 616.87
+#
+# 安装顺序（torch 走 cu128 官方 wheel，其余走清华 PyPI 镜像）：
+#   .venv\Scripts\python.exe -m venv ml\.venv-ml
+#   ml\.venv-ml\Scripts\python.exe -m pip install --no-deps ^
+#       https://download.pytorch.org/whl/cu128/torch-2.9.1%2Bcu128-cp312-cp312-win_amd64.whl
+#   ml\.venv-ml\Scripts\python.exe -m pip install -r ml\requirements-train.txt
+#
+# 若 pip 下载 torch 大 wheel 卡住，先用 curl 下到 ml/out/wheels/ 再本地安装：
+#   curl.exe -L -o ml\out\wheels\torch.whl ^
+#     "https://download.pytorch.org/whl/cu128/torch-2.9.1%2Bcu128-cp312-cp312-win_amd64.whl"
+#
+torch==2.9.1+cu128
+transformers==5.27.0
+peft==0.22.0
+datasets==5.2.0
+accelerate==1.16.0
+bitsandbytes==0.50.2

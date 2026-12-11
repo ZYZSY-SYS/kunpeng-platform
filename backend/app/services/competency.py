@@ -465,7 +465,7 @@ def next_actions(db: Session, user: User, limit: int = 3) -> list[dict]:
         best = max(contrib, key=lambda cc: (cc.weight, scores.get(cc.competency_id, 0)))
         actions.append({"course_id": c.id, "title": c.title, "emoji": c.emoji,
                         "hours": c.hours, "potential": gain,
-                        "reason": f"可提升 {comps[best.competency_id].code} +{best.weight}"
+                        "reason": f"可提升「{comps[best.competency_id].title}」+{best.weight} 分"
                                   if best.competency_id in comps else ""})
     actions.sort(key=lambda x: -x["potential"])
     return actions[:limit]

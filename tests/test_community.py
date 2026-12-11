@@ -43,16 +43,17 @@ def test_owner_cannot_leave(client, h1):
                        headers=h1).status_code == 400
 
 
-def test_post_requires_membership(client, h1, h2):
+def test_post_requires_membership(client, h1):
+    reg = client.post("/api/auth/register", json={
+        "username": "newbie_member", "password": "Newbie@2026", "real_name": "新同学"})
+    h = {"Authorization": "Bearer " + reg.json()["access_token"]}
     d = client.get("/api/community/topics", headers=h1).json()
     topic = next(t for t in d["items"] if t["owner"] == "陈静")
-    if topic["joined"]:
-        client.post(f"/api/community/topics/{topic['id']}/join", headers=h2)
-    r = client.post(f"/api/community/topics/{topic['id']}/posts", headers=h2,
+    r = client.post(f"/api/community/topics/{topic['id']}/posts", headers=h,
                     json={"content": "没加入应该发不了"})
     assert r.status_code == 403
-    client.post(f"/api/community/topics/{topic['id']}/join", headers=h2)
-    ok = client.post(f"/api/community/topics/{topic['id']}/posts", headers=h2,
+    client.post(f"/api/community/topics/{topic['id']}/join", headers=h)
+    ok = client.post(f"/api/community/topics/{topic['id']}/posts", headers=h,
                      json={"content": "加入后可以发帖", "competency_code": "KP-AI-03"})
     assert ok.status_code == 201
 
@@ -83,3 +84,12 @@ def test_topic_404(client, h1):
 def test_my_topics(client, h1):
     d = client.get("/api/community/my", headers=h1).json()
     assert d["owned"] and d["joined"]
+
+
+def test_search_topics_by_post_content(client, h1):
+    d = client.get("/api/community/topics", headers=h1).json()
+    own = next(t for t in d["items"] if t["owner"] == "张明")
+    client.post(f"/api/community/topics/{own['id']}/posts", headers=h1,
+                json={"content": "唯一关键词 星尘测试"})
+    r = client.get("/api/community/topics?q=星尘测试", headers=h1).json()
+    assert any(t["id"] == own["id"] for t in r["items"])

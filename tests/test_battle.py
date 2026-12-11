@@ -90,3 +90,21 @@ def test_room_404(client, h1):
 
 def test_battle_requires_login(client):
     assert client.get("/api/battle/history").status_code == 401
+
+
+def test_answer_one_by_one(client, h1):
+    d = _room(client, h1, 5)
+    code = d["code"]
+    q = d["questions"][0]
+    r = client.post(f"/api/battle/rooms/{code}/answer", headers=h1,
+                    json={"qid": q["id"], "pick": 0, "seconds": 5})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert "correct" in body and "answer" in body
+    again = client.post(f"/api/battle/rooms/{code}/answer", headers=h1,
+                        json={"qid": q["id"], "pick": 1})
+    assert again.status_code == 400
+    answers = {str(q["id"]): 0}
+    done = client.post(f"/api/battle/rooms/{code}/submit", headers=h1,
+                       json={"answers": answers, "seconds": 30}).json()
+    assert done["room"]["status"] == "done"

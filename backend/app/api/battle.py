@@ -24,7 +24,7 @@ TOPIC_LABEL = {"all": "综合刷题", "discipline": "", "course": ""}
 class CreateIn(BaseModel):
     topic_kind: str = Field(default="all", pattern="^(all|discipline|course)$")
     topic_ref: str = ""
-    count: int = Field(default=5, ge=3, le=10)
+    count: int = Field(default=5, ge=3, le=100)
     time_limit: int = Field(default=0, ge=0, le=30)  # 分钟，0=不限时
 
 
@@ -226,3 +226,36 @@ def history(user: User = Depends(current_user), db: Session = Depends(get_db)):
                            "done": bool(o.done)} for o in opponents],
         })
     return {"items": out}
+
+class OneIn(BaseModel):
+    qid: int
+    pick: int
+    seconds: int = Field(default=0, ge=0, le=600)
+
+
+@router.post("/rooms/{code}/answer")
+def answer_one(code: str, body: OneIn, user: User = Depends(current_user),
+               db: Session = Depends(get_db)):
+    room = db.scalar(select(QuizRoom).where(QuizRoom.code == code.upper()))
+    if not room:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "房间不存在")
+    player = db.scalar(select(QuizRoomPlayer).where(
+        QuizRoomPlayer.room_id == room.id, QuizRoomPlayer.user_id == user.id))
+    if not player:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "先加入房间")
+    if player.done:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "你已经交卷了")
+    ids = json.loads(room.question_ids)
+    if body.qid not in ids:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "题目不属于本房间")
+    q = db.get(QuizQuestion, body.qid)
+    correct = int(q.answer)
+    ok = int(body.pick) == correct
+    saved = json.loads(player.answers or "{}")
+    if str(body.qid) in saved:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "本题已作答，不能修改")
+    saved[str(body.qid)] = body.pick
+    player.answers = json.dumps(saved)
+    db.commit()
+    return {"correct": ok, "answer": correct, "explanation": q.explanation,
+            "answered": len(saved), "total": len(ids)}

@@ -7,3 +7,13 @@ db/*.db-journal
 db/*.db-wal
 db/*.db-shm
 .env
+server.log
+logs/
+uploads/
+*.log
+node_modules/
+ml/.venv-ml/
+*.egg-info/
+ml/out/
+.dsh/
+docs/²Î¿¼²ÄÁÏ/

@@ -49,8 +49,11 @@ def list_topics(q: str = Query(default="", max_length=60),
     stmt = select(Topic).where(Topic.is_public == 1)
     if q.strip():
         kw = f"%{q.strip()}%"
+        post_topics = [r[0] for r in db.execute(
+            select(Post.topic_id).where(Post.content.like(kw)).distinct()).all()]
         stmt = stmt.where(or_(Topic.title.like(kw), Topic.description.like(kw),
-                              Topic.tags.like(kw)))
+                              Topic.tags.like(kw),
+                              Topic.id.in_(post_topics or [-1])))
     rows = db.scalars(stmt.order_by(Topic.id.desc())).all()
     comps = competency_index(db)
     owners = {u.id: u.real_name for u in db.scalars(select(User)).all()}
@@ -140,8 +143,21 @@ def toggle_join(topic_id: int, user: User = Depends(current_user),
     return {"joined": True}
 
 
+class AskIn(BaseModel):
+    content: str = Field(min_length=2, max_length=500)
+    post_ai: bool = False
+
+
+@router.post("/ask")
+def ask_ai(body: AskIn, user: User = Depends(current_user),
+           db: Session = Depends(get_db)):
+    from ..services.assistant import answer
+    return answer(db, body.content)
+
+
 @router.post("/topics/{topic_id}/posts", status_code=201)
-def create_post(topic_id: int, body: PostIn, user: User = Depends(current_user),
+def create_post(topic_id: int, body: PostIn, ask_ai: bool = False,
+                user: User = Depends(current_user),
                 db: Session = Depends(get_db)):
     if not db.get(Topic, topic_id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "话题不存在")
@@ -153,9 +169,17 @@ def create_post(topic_id: int, body: PostIn, user: User = Depends(current_user),
     p = Post(topic_id=topic_id, author_id=user.id, content=body.content,
              competency_id=comp.id if comp else None)
     db.add(p)
+    db.flush()
+    ai_reply = None
+    if ask_ai:
+        from ..services.assistant import answer
+        bot = db.scalar(select(User).where(User.username == "ai_assistant"))
+        if bot:
+            res = answer(db, body.content)
+            ai_reply = res["answer"]
+            db.add(Comment(post_id=p.id, author_id=bot.id, content=ai_reply[:480]))
     db.commit()
-    db.refresh(p)
-    return {"id": p.id}
+    return {"id": p.id, "ai_reply": ai_reply}
 
 
 @router.post("/posts/{post_id}/comments", status_code=201)

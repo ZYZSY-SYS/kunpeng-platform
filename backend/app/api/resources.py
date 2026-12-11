@@ -26,6 +26,7 @@ def _item(r: Resource, comps: dict) -> dict:
 @router.get("")
 def list_resources(kind: str = "", provider: str = "",
                    competency: str = Query(default="", max_length=20),
+                   q: str = Query(default="", max_length=60),
                    db: Session = Depends(get_db), user=Depends(optional_user)):
     comps = competency_index(db)
     stmt = select(Resource)
@@ -39,6 +40,15 @@ def list_resources(kind: str = "", provider: str = "",
             return {"items": [], "kinds": [], "providers": [], "total": 0}
         stmt = stmt.where(Resource.competency_id == target.id)
     rows = db.scalars(stmt.order_by(Resource.competency_id, Resource.sort)).all()
+    kw = q.strip().lower()
+    if kw:
+        def hit(r: Resource) -> bool:
+            c = comps.get(r.competency_id)
+            blob = " ".join([r.title or "", r.note or "", r.provider or "",
+                             r.url or "", KIND_LABEL.get(r.kind, r.kind or ""),
+                             (c.title if c else ""), (c.code if c else "")]).lower()
+            return kw in blob
+        rows = [r for r in rows if hit(r)]
     kinds = {}
     providers = {}
     for r in db.scalars(select(Resource)).all():

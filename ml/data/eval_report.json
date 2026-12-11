@@ -1,0 +1,15 @@
+{
+  "rows": 1,
+  "sessions": 1,
+  "answered": 1,
+  "score_mean": 50,
+  "score_min": 50,
+  "score_max": 50,
+  "categories": {
+    "开场": 1
+  },
+  "coverage": {
+    "report_samples": 0
+  },
+  "note": "用于训练前评估数据量与分布；真实面试数据需脱敏后扩充。"
+}

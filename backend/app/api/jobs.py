@@ -18,9 +18,16 @@ router = APIRouter(prefix="/api/jobs", tags=["岗位"])
 APP_STATUS = ["已投递", "已查看", "面试中", "已录用", "未通过"]
 
 
+def _hr_for(db: Session) -> dict | None:
+    hr = db.scalar(select(User).where(User.role_code == "hr").order_by(User.id))
+    return {"id": hr.id, "name": hr.real_name} if hr else None
+
+
 def _card(db: Session, j: Job, user: User | None) -> dict:
     m = job_match(db, user, j)
+    hr = _hr_for(db)
     return {"id": j.id, "title": j.title, "company": j.company, "city": j.city,
+            "hr_id": hr["id"] if hr else 0,
             "salary_min": j.salary_min, "salary_max": j.salary_max,
             "education": j.education, "experience": j.experience,
             "tags": [t for t in (j.tags or "").split(",") if t],
@@ -35,7 +42,8 @@ def list_jobs(q: str = Query(default="", max_length=60), city: str = "",
     stmt = select(Job).where(Job.status == "open")
     if q.strip():
         kw = f"%{q.strip()}%"
-        stmt = stmt.where(or_(Job.title.like(kw), Job.company.like(kw), Job.tags.like(kw)))
+        stmt = stmt.where(or_(Job.title.like(kw), Job.company.like(kw), Job.tags.like(kw),
+                              Job.city.like(kw)))
     if city:
         stmt = stmt.where(Job.city == city)
     rows = db.scalars(stmt.order_by(Job.id)).all()
@@ -72,6 +80,7 @@ def job_detail(job_id: int, db: Session = Depends(get_db),
     app_row = db.scalar(select(Application).where(Application.user_id == user.id,
                                                   Application.job_id == job_id)) if user else None
     reqs = db.scalars(select(JobRequirement).where(JobRequirement.job_id == job_id)).all()
+    hr = _hr_for(db)
 
     comps = competency_index(db)
     code_map = {c.code: c for c in comps.values()}
